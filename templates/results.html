@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screening Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Screening Results</h1>
+
+    <table>
+        <tr>
+            <th>Rank</th>
+            <th>Candidate</th>
+            <th>Match Score (%)</th>
+            <th>Top Matching Keywords</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ result.candidate }}</td>
+            <td>{{ result.match_score }}</td>
+            <td>
+                {% for word in result.top_keywords %}
+                    <span>{{ word }}</span>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">← Screen More Resumes</a>
+</div>
+</body>
+</html>
